@@ -27,6 +27,25 @@ button:disabled{opacity:.4}
 .plum{--hi:#a274ee;--mid:#6b3fc0;--lo:#472488;--edge:#271052}
 [hidden]{display:none!important}
 </style>
+<script>/* added in front of the game; does nothing outside the Android app: voice, Back button, copy, paste, share, Wi-Fi address */
+if(window.AndroidVoice){
+(()=>{const V=window.AndroidVoice;if(V&&!window.speechSynthesis){window.SpeechSynthesisUtterance=function(t){this.text=t;this.rate=this.pitch=1;};
+Object.defineProperty(window,'speechSynthesis',{value:{speak:u=>V.speak(String(u.text),+u.rate||1,+u.pitch||1),cancel:()=>V.stop(),getVoices:()=>[]}});}
+window.__back=()=>{const e=i=>document.getElementById(i),up=i=>e(i)&&!e(i).hidden;
+for(const[box,btn]of[['guide','gSkip'],['sheet','pClose'],['done','dLook']])if(up(box)){e(btn).click();return true;}
+if(up('emo')){e('emo').hidden=true;return true;}if(!up('menu')){e('bMenu').click();return true;}return false;};
+const A=window.AndroidPhone;if(!A)return;const e=i=>document.getElementById(i),def=(k,v)=>{try{Object.defineProperty(navigator,k,{value:v,configurable:true});}catch(x){}};
+def('clipboard',{writeText:async t=>A.copy(String(t)),readText:async()=>A.paste()});def('share',async d=>A.share([d.text,d.url].filter(Boolean).join(' ')));
+addEventListener('DOMContentLoaded',()=>{if(e('mInstall'))e('mInstall').style.display='none';if(!e('lGo'))return;
+const btn=(t,c,near,f)=>{const b=document.createElement('button');b.textContent=t;b.className=c;b.onclick=f;near.parentNode.insertBefore(b,near);};
+btn('Gửi mã qua Zalo, tin nhắn…','plum',e('lCopy'),()=>A.share(e('lOut').value));btn('Dán mã vừa sao chép','jade',e('lGo'),()=>{e('lIn').value=A.paste();});
+/* the invitation carries this phone's Wi-Fi address, so the other machine finds it at once */
+const ip=()=>{const v=A.ip();if(v)e('lIp').value=v;};e('lHost').addEventListener('click',ip,true);e('lGo').addEventListener('click',ip,true);});})();
+/* health notice on the home screen, above the credit line */
+addEventListener('DOMContentLoaded',()=>{const s=document.createElement('style');s.textContent='#canhbao{display:flex;align-items:center;justify-content:center;gap:9px;text-align:left;margin:0 0 8px;padding:5px 10px;border:1px solid #b9853f;border-radius:6px;background:#1c1712d9;color:#e2ad66;font-size:11px;line-height:1.3}#canhbao b{flex:none;border:1.5px solid #b9853f;border-radius:5px;padding:3px 4px;font:900 15px/1 system-ui,sans-serif}#canhbao sup{font-size:10px;line-height:0;vertical-align:6px}';document.head.append(s);
+const d=document.createElement('span');d.id='canhbao';d.innerHTML='<b>18<sup>+</sup></b><span>Chơi quá 180 phút một ngày sẽ ảnh hưởng xấu đến sức khỏe</span>';document.getElementById('credit').prepend(d);});
+}
+</script>
 </head>
 <body>
 <style>
